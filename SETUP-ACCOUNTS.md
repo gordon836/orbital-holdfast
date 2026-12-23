@@ -47,3 +47,4 @@ Push those three files → GitHub Actions builds a new TestFlight build. The bui
   (linked to the user, for app functionality) — update it in App Store Connect → App Privacy.
 - Apple's guideline 4.8: because Google sign-in is offered, Sign in with Apple must be offered too — it is.
 - Accounts are optional, so no demo login is needed for App Review.
+- Guideline 5.1.1(v): an app that lets people create an account must let them delete it in the app. ACCOUNT → Delete account does this (it deletes `players/{uid}` and the Firebase sign-in). Still to do: revoke the Sign in with Apple token on deletion (Apple asks for this; it needs the authorization code from a fresh Apple sign-in and Firebase's `revokeAccessToken`).

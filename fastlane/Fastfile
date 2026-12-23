@@ -9,6 +9,7 @@ default_platform(:ios)
 require "digest"
 
 APP_ID = "com.cubiccm.holdfast"
+VERSION = "1.1"   # keep in step with MARKETING_VERSION in ios/App/App.xcodeproj
 XCPROJ = "ios/App/App.xcodeproj"
 XCWS   = "ios/App/App.xcworkspace"
 SIGN_DIR = File.expand_path("../signing", __dir__)
@@ -125,7 +126,7 @@ platform :ios do
   lane :listing do
     api_key = asc_key
     deliver(
-      api_key: api_key, app_identifier: APP_ID, app_version: "1.0",
+      api_key: api_key, app_identifier: APP_ID, app_version: VERSION,
       skip_binary_upload: true,
       metadata_path: "fastlane/metadata",
       # Screenshots were published once (38 across en-AU/en-US). Re-uploading with overwrite_screenshots
@@ -135,16 +136,16 @@ platform :ios do
       precheck_include_in_app_purchases: false, run_precheck_before_submit: false,
       force: true, submit_for_review: false
     )
-    # App Privacy ("no data collected") is set once in App Store Connect → App Privacy;
+    # App Privacy is set by hand in App Store Connect → App Privacy (with accounts: email address, user ID and gameplay content, linked to the user, for app functionality);
     # fastlane's upload_app_privacy_details_to_app_store needs an Apple ID login, not an API key.
   end
 
-  desc "Attach the newest processed build to 1.0 and submit for review"
+  desc "Attach the newest processed build to the current version and submit for review"
   lane :submit do
     api_key = asc_key
     build = latest_testflight_build_number(api_key: api_key, app_identifier: APP_ID)
     deliver(
-      api_key: api_key, app_identifier: APP_ID, app_version: "1.0", build_number: build.to_s,
+      api_key: api_key, app_identifier: APP_ID, app_version: VERSION, build_number: build.to_s,
       skip_binary_upload: true, skip_screenshots: true, skip_metadata: true,
       run_precheck_before_submit: false, force: true,
       submit_for_review: true, automatic_release: true,
