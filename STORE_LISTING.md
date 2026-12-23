@@ -33,8 +33,9 @@ tower defense,td,strategy,voxel,space,asteroid,base builder,survival,colony,sci-
 First TestFlight build: Chapters 1 and 2 (twenty waves), the hero, the town, upgrades, the mothership and the Harvester, and Marrow Hill across the bridge.
 
 ## Privacy (App Store Connect "App Privacy")
-- Data collection: **No, we do not collect data from this app.** (No analytics, accounts, ads, or network requests in this build.)
-- Privacy policy URL: required even so — a one-paragraph page on cubiccm.com stating the app collects nothing works.
+- Since accounts and cloud saves were added, the answer is **Yes, data is collected**: Contact Info → Email Address, Identifiers → User ID, User Content → Gameplay Content. All linked to the user, used for App Functionality, not used for tracking. Set this by hand in App Store Connect → App Privacy.
+- Privacy policy URL: https://gordon836.github.io/orbital-holdfast/privacy.html (docs/privacy.html in this repo).
+- Account deletion (guideline 5.1.1(v)): ACCOUNT → Delete account in the game.
 
 ## Screenshots (6.7" iPhone, 1290×2796 — required; 6.5" and 5.5" can be scaled from these)
 1. Island mid-wave, loot bursting, "x3 COMBO" on screen. Caption: *The threat is the loot.*

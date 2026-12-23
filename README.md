@@ -35,4 +35,4 @@ Replace `www/index.html` with the new version, then `npx cap sync ios` and archi
 ## Known limits of this build
 - It is the prototype: placeholder voxel art, synth sound, one chapter. Fine for TestFlight; for a public App Store release plan on the polished build (see STORE_LISTING.md, "Before submitting for review").
 - No save game yet — a level is one sitting.
-- No analytics, no ads, no purchases, no network calls. That keeps the privacy answers simple.
+- No analytics, no ads, no purchases. Accounts are optional (Firebase sign-in and cloud save, see SETUP-ACCOUNTS.md); without one the game stores nothing off the device.

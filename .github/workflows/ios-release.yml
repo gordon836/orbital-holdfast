@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       submit:
-        description: "Only submit 1.0 for App Review (needs a processed build)"
+        description: "Only submit the current version for App Review (needs a processed build)"
         type: boolean
         default: false
       listing_only:
@@ -81,5 +81,5 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Submit 1.0 for review
+      - name: Submit for review
         run: fastlane ios submit
